@@ -1,0 +1,19 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-gold: #d4af37;
+  --color-gold-hover: #b8962e;
+  --color-bg: #faf9f7;
+  --color-surface: #ffffff;
+  --color-text: #1c1917;
+  --color-muted: #6b7280;
+  --color-border: #e8e4de;
+  --font-sans: 'Inter', sans-serif;
+}
+
+body {
+  background-color: #faf9f7;
+  color: #1c1917;
+  font-family: 'Inter', sans-serif;
+}
