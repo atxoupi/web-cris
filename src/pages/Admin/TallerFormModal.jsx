@@ -73,15 +73,15 @@ export default function TallerFormModal({ taller = null, isOpen, onClose }) {
   return (
     <AnimatePresence>
       {isOpen && (
-        <div
+        <motion.div
+          initial={{ opacity: 0, scale: 0.95 }}
+          animate={{ opacity: 1, scale: 1 }}
+          exit={{ opacity: 0, scale: 0.95 }}
+          transition={{ duration: 0.2 }}
           className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50"
           onClick={onClose}
         >
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.95 }}
-            transition={{ duration: 0.2 }}
+          <div
             onClick={(e) => e.stopPropagation()}
             className="bg-surface rounded-2xl shadow-xl w-full max-w-lg overflow-y-auto max-h-[90vh]"
           >
@@ -142,8 +142,8 @@ export default function TallerFormModal({ taller = null, isOpen, onClose }) {
                 </button>
               </div>
             </form>
-          </motion.div>
-        </div>
+          </div>
+        </motion.div>
       )}
     </AnimatePresence>
   )

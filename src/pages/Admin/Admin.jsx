@@ -1,6 +1,5 @@
 import { useState, useRef } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { motion } from 'framer-motion'
 import { FaPencil, FaTrash, FaImage, FaPlus, FaRightToBracket } from 'react-icons/fa6'
 import TallerCard from '../../components/TallerCard/TallerCard'
 import TallerFormModal from './TallerFormModal'
