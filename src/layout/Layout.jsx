@@ -1,12 +1,15 @@
 import { Outlet } from 'react-router-dom'
+import Navbar from '../components/Navbar/Navbar'
+import Footer from '../components/Footer/Footer'
 
 export default function Layout() {
   return (
     <div className="min-h-screen flex flex-col">
-      <div className="h-16" /> {/* navbar placeholder until Task 5 */}
-      <main className="flex-1">
+      <Navbar />
+      <main className="flex-1 pt-16">
         <Outlet />
       </main>
+      <Footer />
     </div>
   )
 }
