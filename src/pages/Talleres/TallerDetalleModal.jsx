@@ -33,7 +33,7 @@ export default function TallerDetalleModal({ taller, onClose }) {
           className="bg-surface rounded-2xl shadow-xl max-w-lg w-full overflow-hidden"
         >
           {taller.image && (
-            <div className="aspect-video overflow-hidden">
+            <div className="aspect-square overflow-hidden">
               <img src={taller.image} alt={taller.name} className="w-full h-full object-cover" />
             </div>
           )}

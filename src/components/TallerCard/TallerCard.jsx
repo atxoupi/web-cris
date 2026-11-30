@@ -14,7 +14,7 @@ export default function TallerCard({ title, description, image, date }) {
       className="bg-surface rounded-2xl shadow-sm border border-border overflow-hidden flex flex-col h-full"
     >
       {image && (
-        <div className="aspect-video overflow-hidden bg-border">
+        <div className="aspect-square overflow-hidden bg-border">
           <img src={image} alt={title} className="w-full h-full object-cover" />
         </div>
       )}

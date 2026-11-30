@@ -32,6 +32,6 @@ export function useLogout() {
   const qc = useQueryClient()
   return useMutation({
     mutationFn: () => apiFetch('/api/auth/logout', { method: 'POST' }),
-    onSuccess: () => qc.setQueryData(['me'], null),
+    onSettled: () => qc.setQueryData(['me'], null),
   })
 }

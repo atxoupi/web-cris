@@ -24,8 +24,11 @@ export default function Admin() {
   const [confirmDeleteCarousel, setConfirmDeleteCarousel] = useState(null)
 
   const handleLogout = async () => {
-    await logout.mutateAsync()
-    navigate('/login')
+    try {
+      await logout.mutateAsync()
+    } finally {
+      navigate('/login')
+    }
   }
 
   const handleCarouselUpload = async (e) => {

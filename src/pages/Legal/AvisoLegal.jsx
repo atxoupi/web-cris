@@ -9,6 +9,7 @@ export default function AvisoLegal() {
           a continuación se facilitan los datos de identificación del titular de este sitio web.
         </p>
         <p><strong>Titular:</strong> Cristina Núñez Touceda</p>
+        <p><strong>NIF:</strong> 76822302W</p>
         <p><strong>Contacto:</strong> info@crisnuneztouceda.com</p>
         <p>
           El usuario se compromete a hacer un uso adecuado de los contenidos y servicios que se

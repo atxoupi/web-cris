@@ -14,8 +14,9 @@ export default function PoliticaPrivacidad() {
           <strong>Finalidad:</strong> Gestión de consultas y comunicaciones<br />
           <strong>Legitimación:</strong> Consentimiento del interesado<br />
           <strong>Destinatarios:</strong> No se cederán datos a terceros salvo obligación legal<br />
-          <strong>Derechos:</strong> Puede ejercer sus derechos de acceso, rectificación, supresión
-          y portabilidad dirigiéndose a info@crisnuneztouceda.com
+          <strong>Derechos:</strong> Puede ejercer sus derechos de acceso, rectificación, supresión,
+          portabilidad, oposición y limitación del tratamiento dirigiéndose a info@crisnuneztouceda.com<br />
+          <strong>Transferencias internacionales:</strong> No se realizan transferencias de datos fuera del Espacio Económico Europeo
         </p>
         <p>
           Los datos se conservarán el tiempo necesario para la prestación del servicio solicitado
