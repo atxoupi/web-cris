@@ -96,30 +96,30 @@ export default function TallerFormModal({ taller = null, isOpen, onClose }) {
 
             <form onSubmit={handleSubmit} className="p-6 flex flex-col gap-5">
               <div>
-                <label className="block text-sm font-medium text-text mb-1.5">Nombre</label>
-                <input type="text" value={form.name} onChange={set('name')} required className={inputClass} />
+                <label htmlFor="taller-name" className="block text-sm font-medium text-text mb-1.5">Nombre</label>
+                <input id="taller-name" type="text" value={form.name} onChange={set('name')} required className={inputClass} />
               </div>
               <div>
-                <label className="block text-sm font-medium text-text mb-1.5">Descripción corta</label>
-                <input type="text" value={form.description} onChange={set('description')} required maxLength={255} className={inputClass} />
+                <label htmlFor="taller-description" className="block text-sm font-medium text-text mb-1.5">Descripción corta</label>
+                <input id="taller-description" type="text" value={form.description} onChange={set('description')} required maxLength={255} className={inputClass} />
               </div>
               <div>
-                <label className="block text-sm font-medium text-text mb-1.5">Texto completo</label>
-                <textarea rows={4} value={form.text} onChange={set('text')} className={`${inputClass} resize-none`} />
+                <label htmlFor="taller-text" className="block text-sm font-medium text-text mb-1.5">Texto completo</label>
+                <textarea id="taller-text" rows={4} value={form.text} onChange={set('text')} className={`${inputClass} resize-none`} />
               </div>
               <div>
-                <label className="block text-sm font-medium text-text mb-1.5">Fecha</label>
-                <input type="date" value={form.date} onChange={set('date')} className={inputClass} />
+                <label htmlFor="taller-date" className="block text-sm font-medium text-text mb-1.5">Fecha</label>
+                <input id="taller-date" type="date" value={form.date} onChange={set('date')} className={inputClass} />
               </div>
               <div>
-                <label className="block text-sm font-medium text-text mb-1.5">Imagen</label>
+                <label htmlFor="taller-image-url" className="block text-sm font-medium text-text mb-1.5">Imagen</label>
                 {form.image && (
                   <div className="mb-2 rounded-xl overflow-hidden aspect-video bg-border">
                     <img src={form.image} alt="" className="w-full h-full object-cover" />
                   </div>
                 )}
                 <div className="flex gap-2 items-center">
-                  <input type="text" value={form.image} onChange={set('image')}
+                  <input id="taller-image-url" type="text" value={form.image} onChange={set('image')}
                          placeholder="URL de imagen" className={`${inputClass} flex-1`} />
                   <button type="button" onClick={() => fileRef.current?.click()}
                           disabled={uploading}

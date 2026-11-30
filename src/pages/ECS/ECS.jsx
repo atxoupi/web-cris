@@ -76,12 +76,14 @@ export default function ECS() {
             ))}
           </div>
 
-          <button
-            onClick={() => window.open('https://www.estudiarconsentido.com', '_blank')}
-            className="w-full bg-gold hover:bg-gold-hover text-white font-semibold py-3 rounded-xl transition-colors duration-200"
+          <a
+            href="https://www.estudiarconsentido.com"
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-2 bg-gold hover:bg-gold-hover text-white font-semibold px-6 py-3 rounded-full transition-colors duration-200"
           >
             Saber más…
-          </button>
+          </a>
         </div>
 
         {/* Imagen */}

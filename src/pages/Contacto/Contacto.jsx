@@ -91,18 +91,18 @@ export default function Contacto() {
           className="bg-surface rounded-2xl border border-border p-6 flex flex-col gap-5"
         >
           <div>
-            <label className="block text-sm font-medium text-text mb-1.5">Nombre</label>
-            <input type="text" value={form.nombre} onChange={set('nombre')}
+            <label htmlFor="contact-nombre" className="block text-sm font-medium text-text mb-1.5">Nombre</label>
+            <input id="contact-nombre" type="text" value={form.nombre} onChange={set('nombre')}
                    placeholder="Tu nombre" required className={inputClass} />
           </div>
           <div>
-            <label className="block text-sm font-medium text-text mb-1.5">Correo electrónico</label>
-            <input type="email" value={form.email} onChange={set('email')}
+            <label htmlFor="contact-email" className="block text-sm font-medium text-text mb-1.5">Correo electrónico</label>
+            <input id="contact-email" type="email" value={form.email} onChange={set('email')}
                    placeholder="tu@correo.com" required className={inputClass} />
           </div>
           <div>
-            <label className="block text-sm font-medium text-text mb-1.5">Mensaje</label>
-            <textarea rows={5} value={form.mensaje} onChange={set('mensaje')}
+            <label htmlFor="contact-mensaje" className="block text-sm font-medium text-text mb-1.5">Mensaje</label>
+            <textarea id="contact-mensaje" rows={5} value={form.mensaje} onChange={set('mensaje')}
                       placeholder="Tu mensaje" required
                       className={`${inputClass} resize-none`} />
           </div>

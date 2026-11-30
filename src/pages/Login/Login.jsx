@@ -52,17 +52,17 @@ export default function Login() {
 
           <form onSubmit={handleSubmit} className="flex flex-col gap-5">
             <div>
-              <label className="block text-sm font-medium text-text mb-1.5">
+              <label htmlFor="login-email" className="block text-sm font-medium text-text mb-1.5">
                 Correo electrónico
               </label>
-              <input type="email" value={form.email} onChange={set('email')}
+              <input id="login-email" type="email" value={form.email} onChange={set('email')}
                      required autoComplete="email" className={inputClass} />
             </div>
             <div>
-              <label className="block text-sm font-medium text-text mb-1.5">
+              <label htmlFor="login-password" className="block text-sm font-medium text-text mb-1.5">
                 Contraseña
               </label>
-              <input type="password" value={form.password} onChange={set('password')}
+              <input id="login-password" type="password" value={form.password} onChange={set('password')}
                      required autoComplete="current-password" className={inputClass} />
             </div>
 

@@ -32,10 +32,9 @@ export default function Home() {
 
   const cercanos = talleres
     ? [...talleres]
-        .filter(t => t.date)
-        .sort((a, b) => Math.abs(toDate(a.date) - today) - Math.abs(toDate(b.date) - today))
-        .slice(0, 3)
+        .filter(t => t.date && toDate(t.date) >= today)
         .sort((a, b) => toDate(a.date) - toDate(b.date))
+        .slice(0, 3)
     : []
 
   return (
