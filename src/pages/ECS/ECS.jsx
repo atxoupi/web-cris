@@ -1,1 +1,98 @@
-export default function ECS() { return <div className="p-8">Estudiar con Sentido</div> }
+import { useState } from 'react'
+import { motion } from 'framer-motion'
+import ecsPic from '../../assets/ecs_page_pic1.jpg'
+
+const AREAS = [
+  {
+    id: 1,
+    titulo: 'Planificación',
+    items: ['Organiza tu tiempo y tus actividades', 'Mejora tu concentración y productividad'],
+  },
+  {
+    id: 2,
+    titulo: 'Contenidos',
+    items: ['Estrategias activas de estudio', 'Aprendizaje significativo', 'Repasa poco y recuerda mejor'],
+  },
+  {
+    id: 3,
+    titulo: 'Motivación',
+    items: [
+      'Siéntete orgulloso de tu trabajo sin depender de otras personas',
+      'La gestión emocional está presente durante todo el proceso',
+    ],
+  },
+]
+
+export default function ECS() {
+  const [open, setOpen] = useState(null)
+  const toggle = (id) => setOpen(o => o === id ? null : id)
+
+  return (
+    <div className="max-w-5xl mx-auto px-6 py-20">
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5 }}
+        className="bg-surface rounded-2xl shadow-sm border border-border overflow-hidden flex flex-col md:flex-row gap-0"
+      >
+        {/* Texto */}
+        <div className="flex-1 p-8 md:p-10">
+          <h1 className="text-2xl font-bold text-gold mb-6">Estudiar con Sentido</h1>
+          <p className="text-muted leading-relaxed mb-4">
+            Acompaño a estudiantes de todas las edades, ofreciendo recursos prácticos y
+            personalizados con el objetivo de optimizar el proceso de estudio, mejorar la
+            motivación, conseguir mayor autonomía y productividad y alcanzar mejores resultados.
+          </p>
+          <p className="text-muted leading-relaxed mb-6">
+            Estudiar con Sentido es un programa personalizado, con una estructura que se adapta a
+            cada estudiante y sus circunstancias, por eso trabajamos en sesiones individuales de
+            una hora a la semana.
+          </p>
+          <p className="text-text font-medium mb-4">Seguimos 3 áreas de trabajo:</p>
+
+          <div className="space-y-3 mb-8">
+            {AREAS.map(area => (
+              <div key={area.id} className="border border-border rounded-xl overflow-hidden">
+                <button
+                  onClick={() => toggle(area.id)}
+                  className="w-full flex items-center justify-between px-5 py-3 bg-gold/10 hover:bg-gold/20 transition text-left"
+                >
+                  <span className="font-semibold text-text text-sm">{area.titulo}</span>
+                  <span className="text-gold font-bold text-lg">{open === area.id ? '−' : '+'}</span>
+                </button>
+                {open === area.id && (
+                  <motion.div
+                    initial={{ opacity: 0, height: 0 }}
+                    animate={{ opacity: 1, height: 'auto' }}
+                    transition={{ duration: 0.2 }}
+                    className="px-5 py-4 bg-surface"
+                  >
+                    <ul className="list-disc pl-4 space-y-1.5 text-muted text-sm">
+                      {area.items.map(item => <li key={item}>{item}</li>)}
+                    </ul>
+                  </motion.div>
+                )}
+              </div>
+            ))}
+          </div>
+
+          <button
+            onClick={() => window.open('https://www.estudiarconsentido.com', '_blank')}
+            className="w-full bg-gold hover:bg-gold-hover text-white font-semibold py-3 rounded-xl transition-colors duration-200"
+          >
+            Saber más…
+          </button>
+        </div>
+
+        {/* Imagen */}
+        <div className="md:w-80 lg:w-96 shrink-0">
+          <img
+            src={ecsPic}
+            alt="Estudiar con Sentido"
+            className="w-full h-64 md:h-full object-cover"
+          />
+        </div>
+      </motion.div>
+    </div>
+  )
+}
