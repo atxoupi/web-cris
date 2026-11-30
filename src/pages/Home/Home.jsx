@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { motion } from 'framer-motion'
+import { motion, AnimatePresence } from 'framer-motion'
 import Carousel from '../../components/Carousel/Carousel'
 import TallerCard from '../../components/TallerCard/TallerCard'
 import TallerDetalleModal from '../Talleres/TallerDetalleModal'
@@ -142,9 +142,11 @@ export default function Home() {
         )}
       </div>
 
-      {selected && (
-        <TallerDetalleModal taller={selected} onClose={() => setSelected(null)} />
-      )}
+      <AnimatePresence>
+        {selected && (
+          <TallerDetalleModal taller={selected} onClose={() => setSelected(null)} />
+        )}
+      </AnimatePresence>
     </>
   )
 }
