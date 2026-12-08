@@ -1,11 +1,14 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
+import { FaChevronDown } from 'react-icons/fa6'
 import Carousel from '../../components/Carousel/Carousel'
 import TallerCard from '../../components/TallerCard/TallerCard'
 import TallerDetalleModal from '../Talleres/TallerDetalleModal'
+import TestimonioSlider from '../../components/TestimonioSlider/TestimonioSlider'
 import { useGetTalleres } from '../../services/talleres'
 import { useGetCarousel } from '../../services/carousel'
+import { useGetTestimonios } from '../../services/testimonios'
 import heroPic from '../../assets/main_page_pic1.jpg'
 import p1 from '../../assets/Carousel/carousel_pic_1.jpg'
 import p2 from '../../assets/Carousel/carousel_pic_2.jpg'
@@ -22,6 +25,7 @@ function toDate(str) {
 export default function Home() {
   const { data: talleres } = useGetTalleres()
   const { data: carouselData } = useGetCarousel()
+  const { data: testimonios } = useGetTestimonios()
   const [selected, setSelected] = useState(null)
 
   const carouselImages =
@@ -66,12 +70,26 @@ export default function Home() {
             Conoce más sobre mí
           </Link>
         </motion.div>
+        <motion.button
+          onClick={() => {
+            const el = document.getElementById('bienvenida')
+            const offset = el.getBoundingClientRect().top + window.scrollY - 80
+            window.scrollTo({ top: offset, behavior: 'smooth' })
+          }}
+          animate={{ y: [0, 8, 0] }}
+          transition={{ duration: 1.6, repeat: Infinity, ease: 'easeInOut' }}
+          className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 text-gold/70 hover:text-gold transition-colors cursor-pointer"
+          aria-label="Desplazarse hacia abajo"
+        >
+          <FaChevronDown size={28} />
+        </motion.button>
       </section>
 
       <div className="max-w-5xl mx-auto px-6 py-20 flex flex-col gap-20">
 
         {/* Bienvenida */}
         <motion.section
+          id="bienvenida"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -91,6 +109,20 @@ export default function Home() {
             Conoce más sobre mí
           </Link>
         </motion.section>
+
+        {/* Testimonios */}
+        {testimonios?.filter(t => t.visible).length > 0 && (
+          <motion.section
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+            className="text-center"
+          >
+            <h2 className="text-2xl font-bold text-gold mb-8">Lo que dicen</h2>
+            <TestimonioSlider testimonios={testimonios.filter(t => t.visible)} />
+          </motion.section>
+        )}
 
         {/* Carrusel */}
         <motion.section

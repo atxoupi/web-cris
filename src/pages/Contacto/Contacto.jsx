@@ -77,8 +77,9 @@ export default function Contacto() {
             <p className="font-semibold text-text flex items-center gap-2">
               <FaLocationDot className="text-gold" /> Dónde encontrarme
             </p>
-            <p>Cangas: Rúa Andalucía, 10, Espazo Trebella, Cangas do Morrazo</p>
-            <p>Caldas de Reis: Rúa José Salgado 41, 1F, Caldas de Reis</p>
+            <p>Cangas: Rúa Andalucía, 10, Espazo Trebella</p>
+            <p>Caldas de Reis: Rúa José Salgado 41, 1F</p>
+            <p>Vigo: López de Neira 3, 3ª planta – Oficina 301</p>
           </div>
         </motion.div>
 

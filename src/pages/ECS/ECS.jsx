@@ -48,6 +48,23 @@ export default function ECS() {
             cada estudiante y sus circunstancias, por eso trabajamos en sesiones individuales de
             una hora a la semana.
           </p>
+          <p className="text-text font-medium mb-3">¿Cuáles son las claves del programa?</p>
+          <ul className="list-none space-y-2 mb-6">
+            {[
+              'Completamente personalizado para el estudiante.',
+              'Se centra en las fortalezas de cada persona.',
+              'Es integral: recorre todas las áreas del estudio.',
+              'La motivación es el motor del cambio.',
+              'Descubre lo capaz que es cada estudiante.',
+              'El estudiante es el protagonista y responsable de su estudio de forma autónoma.',
+            ].map(item => (
+              <li key={item} className="flex items-start gap-2 text-muted text-sm">
+                <span className="text-gold mt-0.5 shrink-0">✦</span>
+                {item}
+              </li>
+            ))}
+          </ul>
+
           <p className="text-text font-medium mb-4">Seguimos 3 áreas de trabajo:</p>
 
           <div className="space-y-3 mb-8">

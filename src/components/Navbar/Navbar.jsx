@@ -32,7 +32,7 @@ export default function Navbar() {
     >
       <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
         <Link to="/" className="flex items-center gap-2 shrink-0">
-          <img src={logo} alt="Logo" className="h-8 w-8" />
+          <img src={logo} alt="Logo" className="h-16 w-16" />
           <span className="font-semibold text-text hidden sm:block text-sm">
             Cristina Núñez
           </span>
