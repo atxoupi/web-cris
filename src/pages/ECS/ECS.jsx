@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
+import { Link } from 'react-router-dom'
 import ecsPic from '../../assets/ecs_page_pic1.jpg'
 
 const AREAS = [
@@ -28,7 +29,7 @@ export default function ECS() {
   const toggle = (id) => setOpen(o => o === id ? null : id)
 
   return (
-    <div className="max-w-5xl mx-auto px-6 py-20">
+    <div className="max-w-6xl mx-auto px-6 py-20">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
@@ -93,6 +94,26 @@ export default function ECS() {
             ))}
           </div>
 
+          <div className="flex flex-wrap gap-3 mb-6">
+            <Link
+              to="/ecs/estudiantes"
+              className="flex-1 min-w-[120px] text-center border border-gold text-gold hover:bg-gold hover:text-white font-medium px-5 py-2.5 rounded-full text-sm transition-colors duration-200"
+            >
+              Estudiantes
+            </Link>
+            <Link
+              to="/ecs/opositores"
+              className="flex-1 min-w-[120px] text-center border border-gold text-gold hover:bg-gold hover:text-white font-medium px-5 py-2.5 rounded-full text-sm transition-colors duration-200"
+            >
+              Opositores
+            </Link>
+            <Link
+              to="/ecs/familias"
+              className="flex-1 min-w-[120px] text-center border border-gold text-gold hover:bg-gold hover:text-white font-medium px-5 py-2.5 rounded-full text-sm transition-colors duration-200"
+            >
+              Familias
+            </Link>
+          </div>
           <a
             href="https://www.estudiarconsentido.com"
             target="_blank"
@@ -104,11 +125,11 @@ export default function ECS() {
         </div>
 
         {/* Imagen */}
-        <div className="md:w-80 lg:w-96 shrink-0">
+        <div className="md:w-96 lg:w-[30rem] shrink-0">
           <img
             src={ecsPic}
             alt="Estudiar con Sentido"
-            className="w-full h-64 md:h-full object-cover"
+            className="w-full h-72 md:h-full object-cover object-center"
           />
         </div>
       </motion.div>

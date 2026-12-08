@@ -30,7 +30,7 @@ export default function TallerDetalleModal({ taller, onClose }) {
           exit={{ opacity: 0, scale: 0.95 }}
           transition={{ duration: 0.2 }}
           onClick={(e) => e.stopPropagation()}
-          className="bg-surface rounded-2xl shadow-xl max-w-lg w-full overflow-hidden"
+          className="bg-surface rounded-2xl shadow-xl max-w-lg w-full overflow-y-auto max-h-[90vh]"
         >
           {taller.image && (
             <div className="aspect-square overflow-hidden">

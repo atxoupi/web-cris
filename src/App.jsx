@@ -6,6 +6,9 @@ import Layout from './layout/Layout'
 import Home from './pages/Home/Home'
 import SobreMi from './pages/SobreMi/SobreMi'
 import ECS from './pages/ECS/ECS'
+import Estudiantes from './pages/ECS/Estudiantes'
+import Opositores from './pages/ECS/Opositores'
+import Familias from './pages/ECS/Familias'
 import Talleres from './pages/Talleres/Talleres'
 import Contacto from './pages/Contacto/Contacto'
 import Login from './pages/Login/Login'
@@ -26,6 +29,9 @@ export default function App() {
               <Route index element={<Home />} />
               <Route path="sobremi" element={<SobreMi />} />
               <Route path="ecs" element={<ECS />} />
+              <Route path="ecs/estudiantes" element={<Estudiantes />} />
+              <Route path="ecs/opositores" element={<Opositores />} />
+              <Route path="ecs/familias" element={<Familias />} />
               <Route path="talleres" element={<Talleres />} />
               <Route path="contacto" element={<Contacto />} />
               <Route path="login" element={<Login />} />
